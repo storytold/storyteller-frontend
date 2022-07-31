@@ -11,8 +11,8 @@ import { ProfileEditFc } from './profile/profile_edit/ProfileEditFc';
 import { ProfileFc } from './profile/profile_view/ProfileFc';
 import { SessionWrapper } from '@storyteller/components/src/session/SessionWrapper';
 import { SignupPage } from './signup/SignupPage';
-import { PricingPage } from './pricing/Pricing';
-import { Switch, Route, Redirect } from 'react-router-dom';
+// import { PricingPage } from './pricing/Pricing';
+import { Switch, Route } from 'react-router-dom';
 import { TermsPage } from './about/terms_page/TermsPage';
 import { TtsInferenceJob, W2lInferenceJob } from '../../App';
 import { TtsModelDeletePage } from './tts/tts_model_delete/TtsModelDeletePage';
@@ -413,7 +413,8 @@ class NewVocodesContainer extends React.Component<Props, State> {
             </Route>
 
             <Route exact path="/">
-              <TtsModelListFc
+              <TtsModelListPage
+              // eslint-disable-next-line react/jsx-no-undef
                 sessionWrapper={this.props.sessionWrapper}
                 isShowingVocodesNotice={this.props.isShowingVocodesNotice}
                 clearVocodesNotice={this.props.clearVocodesNotice}
