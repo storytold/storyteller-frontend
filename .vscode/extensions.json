@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "wayou.vscode-todo-highlight",
+    "EditorConfig.EditorConfig",
+    "ms-vsliveshare.vsliveshare",
+    "dbaeumer.vscode-eslint"
+  ],
+  "unwantedRecommendations": [
+    "dbaeumer.jshint",
+  ]
+}
