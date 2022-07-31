@@ -1,0 +1,16 @@
+# Put all files/directories/paths you would like to ignore here
+
+/node_modules
+/packages/components/node_modules
+/packages/fakeyou/node_modules
+/packages/storyteller-home/node_modules
+/packages/storyteller-obs/node_modules
+/packages/storyteller-stream/node_modules
+
+*.sh
+
+*.md
+/development_docs
+
+/logos
+/templates
