@@ -15,12 +15,12 @@ import { PricingPage } from './pricing/Pricing';
 import { Switch, Route, Redirect } from 'react-router-dom';
 import { TermsPage } from './about/terms_page/TermsPage';
 import { TtsInferenceJob, W2lInferenceJob } from '../../App';
-import { TtsModelDeletePage } from './tts/tts_model_delete/TtsModelDeletePage';
-import { TtsModelEditPage } from './tts/tts_model_edit/TtsModelEditPage';
+import { TtsModelDeleteFc } from './tts/tts_model_delete/TtsModelDeleteFc';
+import { TtsModelEditFc } from './tts/tts_model_edit/TtsModelEditFc';
 import { TtsModelUploadJob } from '@storyteller/components/src/jobs/TtsModelUploadJobs';
-import { TtsModelViewPage } from './tts/tts_model_view/TtsModelViewPage';
-import { TtsResultDeletePage } from './tts/tts_result_delete/TtsResultDeletePage';
-import { TtsResultViewPage } from './tts/tts_result_view/TtsResultViewPage';
+import { TtsModelViewFc } from './tts/tts_model_view/TtsModelViewFc';
+import { TtsResultDeleteFc } from './tts/tts_result_delete/TtsResultDeleteFc';
+import { TtsResultViewFc } from './tts/tts_result_view/TtsResultViewFc';
 import { ContributeIndexPage } from './contribute/ContributeIndexPage';
 import { UploadTtsModelFc } from './upload/UploadTtsModelFc';
 import { UploadW2lPhotoFc } from './upload/UploadW2lPhotoFc';
@@ -29,13 +29,13 @@ import { W2lResultViewFc } from './w2l/w2l_result_view/W2lResultViewFc';
 import { W2lTemplateListFc } from './w2l/w2l_template_list/W2lTemplateListFc';
 import { W2lTemplateUploadJob } from '@storyteller/components/src/jobs/W2lTemplateUploadJobs';
 import { W2lTemplateViewFc } from './w2l/w2l_template_view/W2lTemplateViewFc';
-import { TtsResultEditPage } from './tts/tts_result_edit/TtsResultEditPage';
+import { TtsResultEditFc } from './tts/tts_result_edit/TtsResultEditFc';
 import { W2lResultEditFc } from './w2l/w2l_result_edit/W2lResultEditFc';
 import { W2lTemplateDeleteFc } from './w2l/w2l_template_delete/W2lTemplateDeleteFc';
 import { W2lTemplateEditFc } from './w2l/w2l_template_edit/W2lTemplateEditFc';
 import { W2lResultDeleteFc } from './w2l/w2l_result_delete/W2lResultDeleteFc';
 import { W2lTemplateApproveFc } from './w2l/w2l_template_approve/W2lTemplateApproveFc';
-import { TtsModelListPage } from './tts/tts_model_list/TtsModelListPage';
+import { TtsModelListFc } from './tts/tts_model_list/TtsModelListFc';
 import { TtsModelListItem } from '@storyteller/components/src/api/tts/ListTtsModels';
 import { ProfileBanFc } from './profile/profile_ban/ProfileBanFc';
 import { ModerationUserListFc } from './moderation/moderation_user_list/ModerationUserList';
@@ -73,9 +73,6 @@ interface Props {
 
   isShowingPleaseFollowNotice: boolean,
   clearPleaseFollowNotice: () => void,
-
-  isShowingBootstrapLanguageNotice: boolean,
-  clearBootstrapLanguageNotice: () => void,
 
   enqueueTtsJob: (jobToken: string) => void,
   ttsInferenceJobs: Array<TtsInferenceJob>,
@@ -196,25 +193,25 @@ class NewVocodesContainer extends React.Component<Props, State> {
             */}
 
             <Route path="/tts/result/:token/edit">
-              <TtsResultEditPage
+              <TtsResultEditFc
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
 
             <Route path="/tts/result/:token/delete">
-              <TtsResultDeletePage
+              <TtsResultDeleteFc
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
 
             <Route path="/tts/result/:token">
-              <TtsResultViewPage
+              <TtsResultViewFc
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
 
             <Route path="/tts/:token/edit">
-              <TtsModelEditPage
+              <TtsModelEditFc
                 sessionWrapper={this.props.sessionWrapper}
                 enqueueTtsJob={this.props.enqueueTtsJob}
                 ttsInferenceJobs={this.props.ttsInferenceJobs}
@@ -222,7 +219,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
             </Route>
 
             <Route path="/tts/:token/delete">
-              <TtsModelDeletePage
+              <TtsModelDeleteFc
                 sessionWrapper={this.props.sessionWrapper}
               />
             </Route>
@@ -234,7 +231,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
             </Route>
 
             <Route path="/tts/:token">
-              <TtsModelViewPage
+              <TtsModelViewFc
                 sessionWrapper={this.props.sessionWrapper}
                 enqueueTtsJob={this.props.enqueueTtsJob}
                 ttsInferenceJobs={this.props.ttsInferenceJobs}
@@ -413,7 +410,7 @@ class NewVocodesContainer extends React.Component<Props, State> {
             </Route>
 
             <Route exact path="/">
-              <TtsModelListFc
+              <TtsModelListPage
                 sessionWrapper={this.props.sessionWrapper}
                 isShowingVocodesNotice={this.props.isShowingVocodesNotice}
                 clearVocodesNotice={this.props.clearVocodesNotice}
@@ -424,8 +421,6 @@ class NewVocodesContainer extends React.Component<Props, State> {
                 clearTwitchTtsNotice={this.props.clearTwitchTtsNotice}
                 isShowingPleaseFollowNotice={this.props.isShowingPleaseFollowNotice}
                 clearPleaseFollowNotice={this.props.clearPleaseFollowNotice}
-                isShowingBootstrapLanguageNotice={this.props.isShowingBootstrapLanguageNotice}
-                clearBootstrapLanguageNotice={this.props.clearBootstrapLanguageNotice}
                 enqueueTtsJob={this.props.enqueueTtsJob}
                 ttsInferenceJobs={this.props.ttsInferenceJobs}
                 ttsModelUploadJobs={this.props.ttsModelUploadJobs}
@@ -449,6 +444,16 @@ class NewVocodesContainer extends React.Component<Props, State> {
                 setMaybeSelectedTtsModel={this.props.setMaybeSelectedTtsModel}
               />
             </Route>
+
+            <Route path="/404" >
+              <PageNotFound
+                querySessionCallback={() => { }}
+                sessionWrapper={this.props.sessionWrapper}
+              />
+            </Route>
+
+            <Redirect to="/404" />
+
           </Switch>
 
           <NewFooterNavFc
