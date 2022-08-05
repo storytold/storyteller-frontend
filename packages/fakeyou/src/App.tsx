@@ -30,7 +30,7 @@ import { TtsCategoryType } from "./AppWrapper";
 import { FAKEYOU_MERGED_TRANSLATIONS } from "./_i18n/FakeYouTranslations";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import ParticlesBG from "./Particles";
+// import ParticlesBG from "./Particles";
 import { USE_REFRESH } from "./Refresh";
 
 i18n
@@ -171,20 +171,20 @@ class App extends React.Component<Props, State> {
 
   componentWillMount() {
     // Handle redesign
-    console.log('componentWillMount', 'useRefresh?', USE_REFRESH);
+    console.log("componentWillMount", "useRefresh?", USE_REFRESH);
 
     if (USE_REFRESH) {
       // Redesign-specific CSS
-      // NB(echelon): Despite the branches here, scss is all combined together at compile time 
-      // in staging and production (not development). To handle those environments, styles are 
-      // additionally applied based on the root "fakeyou-refresh" class, which may have changed 
+      // NB(echelon): Despite the branches here, scss is all combined together at compile time
+      // in staging and production (not development). To handle those environments, styles are
+      // additionally applied based on the root "fakeyou-refresh" class, which may have changed
       // some of the specificity rules of Bootstrap.
       require("./AppNew.scss");
     } else {
       // Old design CSS
       // NB(echelon): Despite the branches here, scss is all combined together at compile time
-      // in staging and production (not development). To handle those environments, styles are 
-      // additionally applied based on the root "fakeyou-old" class, which may have changed some 
+      // in staging and production (not development). To handle those environments, styles are
+      // additionally applied based on the root "fakeyou-old" class, which may have changed some
       // of the specificity rules of Bulma.
       require("./AppOld.scss");
       require("./v2/view/_css/footer.scss");
@@ -218,7 +218,7 @@ class App extends React.Component<Props, State> {
       const hasChineseSimplified = locale.language_codes.indexOf("zh") > -1;
       const hasFrench = locale.language_codes.indexOf("fr") > -1;
       const hasGerman = locale.language_codes.indexOf("de") > -1;
-      const hasHindi= locale.language_codes.indexOf("hi") > -1;
+      const hasHindi = locale.language_codes.indexOf("hi") > -1;
       const hasIndonesian = locale.language_codes.indexOf("id") > -1;
       const hasItalian = locale.language_codes.indexOf("it") > -1;
       const hasJapanese = locale.language_codes.indexOf("ja") > -1;
@@ -272,18 +272,17 @@ class App extends React.Component<Props, State> {
       const showNotice = hasSpanish || hasPortuguese || hasTurkish;
       const showPleaseFollowNotice = hasSpanish || hasPortuguese;
 
-      const showBootstrapLanguageNotice = (
-        hasJapanese 
-        || hasChineseSimplified
-        || hasFrench 
-        || hasGerman 
-        || hasHindi 
-        || hasIndonesian 
-        || hasItalian 
-        || hasKorean 
-        || hasTurkish 
-        || hasVietnamese 
-      );
+      const showBootstrapLanguageNotice =
+        hasJapanese ||
+        hasChineseSimplified ||
+        hasFrench ||
+        hasGerman ||
+        hasHindi ||
+        hasIndonesian ||
+        hasItalian ||
+        hasKorean ||
+        hasTurkish ||
+        hasVietnamese;
 
       this.setState({
         isShowingLanguageNotice: showNotice,
@@ -582,15 +581,19 @@ class App extends React.Component<Props, State> {
   public render() {
     // Redesign features
     let mainClassNames = USE_REFRESH ? "bg-gradient" : "";
-    let particlesBg = <></>;
-    if (USE_REFRESH) {
-      particlesBg = <><ParticlesBG></ParticlesBG></>
-    }
+    // let particlesBg = <></>;
+    // if (USE_REFRESH) {
+    //   particlesBg = (
+    //     <>
+    //       <ParticlesBG></ParticlesBG>
+    //     </>
+    //   );
+    // }
 
     return (
       <BrowserRouter>
         <div id="main" className={mainClassNames}>
-          {particlesBg}
+          {/* {particlesBg} */}
 
           <div id="viewable">
             {/* This is the old vocodes1.0-compatible username and version switch
@@ -624,7 +627,9 @@ class App extends React.Component<Props, State> {
                     isShowingBootstrapLanguageNotice={
                       this.state.isShowingBootstrapLanguageNotice
                     }
-                    clearBootstrapLanguageNotice={this.clearBootstrapLanguageNotice}
+                    clearBootstrapLanguageNotice={
+                      this.clearBootstrapLanguageNotice
+                    }
                     enqueueTtsJob={this.enqueueTtsJob}
                     ttsInferenceJobs={this.state.ttsInferenceJobs}
                     enqueueW2lJob={this.enqueueW2lJob}
