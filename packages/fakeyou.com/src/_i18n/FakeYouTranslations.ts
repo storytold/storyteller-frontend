@@ -168,7 +168,7 @@ const FAKEYOU_TRANSLATIONS: any = {
       pages: {
         // Index page
         ttsList: {
-          buttonClear: "Claro",
+          buttonClear: "Borrar",
           buttonSpeak: "Hablar",
           errorTooManyRequests:
             "<strong>¡Estás enviando demasiadas solicitudes!</strong> Reduzca la velocidad un poco. Tenemos que ralentizar un poco las cosas cuando el servidor está ocupado. ",
@@ -296,7 +296,7 @@ const FAKEYOU_TRANSLATIONS: any = {
         search: "Procurar",
         searchTerm: "Termo de pesquisa",
         speakButton: "Falar",
-        clearButton: "Claro",
+        clearButton: "Borrar",
       },
     },
   },
