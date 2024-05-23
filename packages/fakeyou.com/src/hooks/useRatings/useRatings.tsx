@@ -1,9 +1,20 @@
 import { GetRatings } from "@storyteller/components/src/api/user_ratings/GetRatings";
 import { SetRating } from "@storyteller/components/src/api/user_ratings/SetRating";
-import useBatchContent, { BatchInputProps, MakePropsParams } from "hooks/useBatchContent";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { faHeart } from "@fortawesome/pro-solid-svg-icons";
+import { faHeart as faHeartOutline } from "@fortawesome/pro-regular-svg-icons";
+import useBatchContent, {
+  BatchInputProps,
+  MakePropsParams,
+} from "hooks/useBatchContent";
 
 export interface RatingsProps extends BatchInputProps {
-  likeCount: 0
+  actionType: "like";
+  iconOff: IconDefinition;
+  iconOn: IconDefinition;
+  likeCount: 0;
+  labelOff: string | number;
+  labelOn: string | number;
 }
 
 export type MakeRatingsProps = (x: MakePropsParams) => RatingsProps;
@@ -13,19 +24,26 @@ export default function useRatings() {
     const newRating = {
       entity_token,
       entity_type,
-      rating_value: lib[entity_token]?.rating_value !== "positive" ? "positive" : "neutral"
-    }
+      rating_value:
+        lib[entity_token]?.rating_value !== "positive" ? "positive" : "neutral",
+    };
     return SetRating("", newRating);
   };
 
-  const modLibrary = (res: any, entity_token: string, entity_type: string, lib: any) => {
+  const modLibrary = (
+    res: any,
+    entity_token: string,
+    entity_type: string,
+    lib: any
+  ) => {
     return {
       ...lib,
       [entity_token]: {
         entity_type,
-        rating_value: lib[entity_token].rating_value === "neutral" ? "positive" : "neutral",
-        positive_rating_count: res.new_positive_rating_count_for_entity
-      }
+        rating_value:
+          lib[entity_token].rating_value === "neutral" ? "positive" : "neutral",
+        positive_rating_count: res.new_positive_rating_count_for_entity,
+      },
     };
   };
 
@@ -33,13 +51,17 @@ export default function useRatings() {
     fetcher: GetRatings,
     checker: () => true,
     // debug: "useRatings",
-    modLibrary: (current: any, res: any, entity_token: string, tokenType: string) => {
-      
-      let result = res.results ? res.results.find((item: any, i: number) => 
-        {
-          return (item.details || item)[tokenType] === entity_token
-        }
-      ) : res;
+    modLibrary: (
+      current: any,
+      res: any,
+      entity_token: string,
+      tokenType: string
+    ) => {
+      let result = res.results
+        ? res.results.find((item: any, i: number) => {
+            return (item.details || item)[tokenType] === entity_token;
+          })
+        : res;
 
       let { positive_rating_count } = (result.details || result).stats;
 
@@ -48,16 +70,27 @@ export default function useRatings() {
     onFail: { fetch, modLibrary },
     onPass: { fetch, modLibrary },
     resultsKey: "ratings",
-    toggleCheck: (entity: any) => (entity?.rating_value || "") === "positive"
+    toggleCheck: (entity: any) => (entity?.rating_value || "") === "positive",
   });
 
-  const makeProps: MakeRatingsProps = ({ entityToken, entityType }: MakePropsParams) => ({
-    ...ratings.makeProps({ entityToken, entityType }),
-    likeCount: ratings.library[entityToken]?.positive_rating_count || 0,
-  });
+  const makeProps: MakeRatingsProps = ({
+    entityToken,
+    entityType,
+  }: MakePropsParams) => {
+    const likeCount = ratings.library[entityToken]?.positive_rating_count || 0;
+    return {
+      ...ratings.makeProps({ entityToken, entityType }),
+      actionType: "like",
+      iconOn: faHeart,
+      iconOff: faHeartOutline,
+      labelOff: likeCount,
+      labelOn: likeCount,
+      likeCount,
+    };
+  };
 
   return {
     ...ratings,
-    makeProps
-  }
-};
+    makeProps,
+  };
+}

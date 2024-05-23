@@ -1,47 +1,78 @@
 import { GetBookmarks } from "@storyteller/components/src/api/bookmarks/GetBookmarks";
 import { CreateBookmark } from "@storyteller/components/src/api/bookmarks/CreateBookmark";
 import { DeleteBookmark } from "@storyteller/components/src/api/bookmarks/DeleteBookmark";
-// import { FetchStatus } from "@storyteller/components/src/api/_common/SharedFetchTypes";
-import { useBatchContent } from "hooks";
-// import { useSession } from "hooks";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { faBookmark } from "@fortawesome/pro-solid-svg-icons";
+import { faBookmark as faBookmarkOutline } from "@fortawesome/pro-regular-svg-icons";
 
-// interface BookmarkLibrary {
-//   [key: string]: any
-// }
+import useBatchContent, {
+  BatchInputProps,
+  MakePropsParams,
+} from "hooks/useBatchContent";
+
+export interface RatingsProps extends BatchInputProps {
+  actionType: "bookmark";
+  iconOff: IconDefinition;
+  iconOn: IconDefinition;
+  labelOff: string | number;
+  labelOn: string | number;
+}
+
+export type MakeRatingsProps = (x: MakePropsParams) => RatingsProps;
 
 export default function useBookmarks() {
-
-  const toggleList = (toBookmark: boolean) => (res: any, entity_token: string, entity_type: string, lib: any) => {
-    return {
-      ...lib,
-      [entity_token]: { 
-        entity_type,
-        is_bookmarked: toBookmark,
-        maybe_bookmark_token: toBookmark ? res.user_bookmark_token : null
-      }
-    }
-  };
+  const toggleList =
+    (toBookmark: boolean) =>
+    (res: any, entity_token: string, entity_type: string, lib: any) => {
+      return {
+        ...lib,
+        [entity_token]: {
+          entity_type,
+          is_bookmarked: toBookmark,
+          maybe_bookmark_token: toBookmark ? res.user_bookmark_token : null,
+        },
+      };
+    };
 
   const bookmarks = useBatchContent({
+    debug: "bookmarks",
     checker: ({ maybe_bookmark_token }: any) => !!maybe_bookmark_token,
     fetcher: GetBookmarks,
     onPass: {
       fetch: (entity_token: string, entity_type: string, lib: any) => {
         let bookmarkToken = lib[entity_token].maybe_bookmark_token;
-        return DeleteBookmark(bookmarkToken,{ as_mod: false });
+        return DeleteBookmark(bookmarkToken, { as_mod: false });
       },
-      modLibrary: toggleList(false)
+      modLibrary: toggleList(false),
     },
     onFail: {
-      fetch: (entity_token: string, entity_type: string) => CreateBookmark("",{
-        entity_token,
-        entity_type
-      }),
-      modLibrary: toggleList(true)
+      fetch: (entity_token: string, entity_type: string) =>
+        CreateBookmark("", {
+          entity_token,
+          entity_type,
+        }),
+      modLibrary: toggleList(true),
     },
     resultsKey: "bookmarks",
-    toggleCheck: (entity: any) => !!entity?.maybe_bookmark_token
+    toggleCheck: (entity: any) => !!entity?.maybe_bookmark_token,
   });
 
-  return bookmarks;
-};
+  const makeProps: MakeRatingsProps = ({
+    entityToken,
+    entityType,
+  }: MakePropsParams) => {
+    return {
+      ...bookmarks.makeProps({ entityToken, entityType }),
+      actionType: "bookmark",
+      iconOff: faBookmarkOutline,
+      iconOn: faBookmark,
+      labelOff: "Save",
+      labelOn: "Saved",
+    };
+  };
+
+  return {
+    ...bookmarks,
+    makeProps,
+  };
+}
