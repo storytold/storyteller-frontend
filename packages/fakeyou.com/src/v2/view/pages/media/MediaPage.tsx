@@ -334,6 +334,8 @@ export default function MediaPage() {
             {promptSection}
           </>
         );
+      case MediaFileType.Pmd:
+      case MediaFileType.Pmx:
       case MediaFileType.BVH:
       case MediaFileType.GLB:
       case MediaFileType.GLTF:
@@ -391,9 +393,11 @@ export default function MediaPage() {
           </div>
         );
       default:
-        return <div>Unsupported media typeaaa</div>;
+        return <div>Unsupported media type</div>;
     }
   }
+
+  console.log("😈", mediaFile?.media_type || "");
 
   const mediaType = mediaFile?.media_type
     ? mediaTypeLabels[mediaFile?.media_type]
@@ -603,7 +607,9 @@ export default function MediaPage() {
         case MediaFileType.BVH:
         case MediaFileType.GLB:
         case MediaFileType.GLTF:
+        case MediaFileType.Pmd:
         case MediaFileType.SceneRon:
+        case MediaFileType.Vmd:
           return (
             <WeightCoverImage
               {...{
