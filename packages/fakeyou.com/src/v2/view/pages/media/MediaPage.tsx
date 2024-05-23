@@ -397,8 +397,6 @@ export default function MediaPage() {
     }
   }
 
-  console.log("😈", mediaFile?.media_type || "");
-
   const mediaType = mediaFile?.media_type
     ? mediaTypeLabels[mediaFile?.media_type]
     : "";

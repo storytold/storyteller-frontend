@@ -16,7 +16,6 @@ interface Props {
 }
 
 export default function MediaCards({ props, type }: Props) {
-  console.log("💓", type);
   switch (type) {
     case "audio":
       return <AudioCard {...props} />;
