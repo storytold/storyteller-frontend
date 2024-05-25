@@ -3,26 +3,29 @@
 @import "scss/colours.scss";
 
 .media-page-container {
-  // background-color: green !important;
   @include breakpoint($under992) {
     display: flex;
     flex-direction: column;
   }
-  .media-page-main-content {
+  .video-page-main-content {
     width: 75%;
+
+    &.video-page-theater-mode {
+      width: 100%;
+    }
 
     header {
       display: flex;
       margin: 1rem 0;
       justify-content: space-between;
 
-      .media-page-header-button {
+      .video-page-header-button {
         height: 3rem;
 
         display: inline;
       }
 
-      .media-page-file-tools {
+      .video-page-file-tools {
         display: flex;
         gap: 0.5rem;
       }
@@ -32,7 +35,7 @@
       width: 100%;
     }
 
-    .media-page-title {
+    .video-page-title {
       line-height: 1;
       span {
         opacity: 0.66;
@@ -69,12 +72,12 @@
       line-height: 1;
     }
 
-    .media-page-media-content {
+    .video-page-media-content {
       border-radius: 0.5rem;
       flex-grow: 1;
     }
 
-    .media-page-media-details {
+    .video-page-media-details {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -86,7 +89,7 @@
       }
       // padding: 1rem 0;
 
-      .media-page-creator {
+      .video-page-creator {
         // background-color: seagreen;
         display: flex;
         align-items: center;
@@ -97,7 +100,7 @@
           display: inline;
         }
 
-        .media-page-creator-info {
+        .video-page-creator-info {
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -114,8 +117,9 @@
         }
       }
 
-      @include breakpoint($under1280) {
-        .media-page-actions-container {
+      // @include breakpoint($under1280) { // replace when related videos returns
+      @include breakpoint($under992) {
+        .video-page-actions-container {
           display: flex;
           justify-content: flex-end;
           width: 100%;
@@ -128,7 +132,7 @@
         }
       }
 
-      .media-page-share-links {
+      .video-page-share-links {
         display: flex;
         gap: 0.5rem;
 
@@ -170,13 +174,13 @@
         }
       }
     }
-    .media-page-comments {
+    .video-page-comments {
       padding: 1rem;
       margin-top: 1rem;
     }
   }
 
-  .media-page-related-videos {
+  .video-page-related-videos {
     // background-color: green;
     // display: grid;
     // grid-template-columns: 50% 50%;
@@ -189,13 +193,13 @@
       padding: 0;
     }
 
-    .media-page-related-item {
+    .video-page-related-item {
       display: flex;
       gap: 1rem;
       margin-bottom: 1rem;
     }
 
-    .media-page-related-details {
+    .video-page-related-details {
       width: 40%;
 
       h6 {
@@ -203,7 +207,7 @@
       }
     }
 
-    .media-page-related-cover-image {
+    .video-page-related-cover-image {
       background-color: purple;
       border-radius: 0.5rem;
       width: 60%;

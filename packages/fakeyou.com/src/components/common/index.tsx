@@ -1,5 +1,5 @@
 import Accordion from "./Accordion";
-import ActionButton from "./ActionButton";
+import ActionButton, { ActionButtonProps } from "./ActionButton";
 import AudioBlobPreview from "./AudioBlobPreview";
 import AudioInput from "./AudioInput";
 import Badge from "./Badge";
@@ -123,4 +123,4 @@ export {
   WeightCoverImage,
 };
 
-export type { ModalUtilities, SelectModalData, Socials };
+export type { ActionButtonProps, ModalUtilities, SelectModalData, Socials };

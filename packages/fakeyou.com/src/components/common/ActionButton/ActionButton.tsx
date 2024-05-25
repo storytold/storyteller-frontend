@@ -2,10 +2,11 @@ import React from "react";
 import Tippy from "@tippyjs/react";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon as Icon } from "@fortawesome/react-fontawesome";
+import { AnimationStatus, useAnimationStatus } from "hooks";
 import { WorkDots } from "components/svg";
 import "./ActionButton.scss";
 
-interface ActionButtonProps {
+export interface ActionButtonProps {
   actionType: "bookmark" | "feature" | "like";
   busy?: boolean;
   entityToken?: string;
@@ -34,11 +35,12 @@ export default function ActionButton({
   toolTipOff,
   toolTipOn,
 }: ActionButtonProps) {
+  const { events, status } = useAnimationStatus();
   const onClick = () => {
-    toggle(entityToken, entityType);
+    if (status === AnimationStatus.paused) {
+      toggle(entityToken, entityType);
+    }
   };
-
-  // const
 
   return (
     <Tippy
@@ -69,6 +71,7 @@ export default function ActionButton({
         />
         <WorkDots
           {...{
+            events,
             labels: [labelOn, labelOff],
             index: busy ? 0 : isToggled ? 1 : 2,
           }}

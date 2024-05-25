@@ -73,5 +73,14 @@ export default function useMedia({
     }
   }, [media, mediaToken, previousToken, prompt, onSuccess, status, statusSet]);
 
-  return { media, mediaSet, prompt, remove, reload, status, writeStatus };
+  return {
+    media,
+    mediaFile: media,
+    mediaSet,
+    prompt,
+    remove,
+    reload,
+    status,
+    writeStatus,
+  };
 }

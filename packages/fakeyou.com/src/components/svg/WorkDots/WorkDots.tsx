@@ -1,17 +1,31 @@
 import React from "react";
 import { a, useTransition } from "@react-spring/web";
 import { basicTransition } from "resources";
+import { AnimationEvents } from "hooks";
 
 type Label = string | number;
 
 interface Props {
   debug?: boolean;
+  events: AnimationEvents;
   labels: Label[];
+  noPad?: boolean;
   index: number;
 }
 
-export default function WorkDots({ debug, labels = [], index }: Props) {
-  const transitions = useTransition(index, basicTransition({}));
+export default function WorkDots({
+  debug,
+  events,
+  labels = [],
+  noPad,
+  index,
+}: Props) {
+  const transitions = useTransition(
+    index,
+    basicTransition({
+      ...events,
+    })
+  );
 
   if (debug) console.log("WorkDots ... Debug", index);
 
@@ -24,12 +38,7 @@ export default function WorkDots({ debug, labels = [], index }: Props) {
             className: "fy-workdots-label",
             style: {
               ...style,
-              // ...(isLeaving ? { right: ".25rem" } : {}),
-              right: ".5rem",
-              // float: "right",
-              // ...(isLeaving ? { color: "#000" } : {}),
-              // minWidth: "fit-content",
-              // position: isLeaving ? "absolute" : "",
+              ...(!noPad ? { right: ".5rem" } : {}),
             },
           }}
         >

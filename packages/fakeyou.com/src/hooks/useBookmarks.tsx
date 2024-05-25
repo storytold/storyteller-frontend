@@ -10,7 +10,7 @@ import useBatchContent, {
   MakePropsParams,
 } from "hooks/useBatchContent";
 
-export interface RatingsProps extends BatchInputProps {
+export interface BookmarksProps extends BatchInputProps {
   actionType: "bookmark";
   iconOff: IconDefinition;
   iconOn: IconDefinition;
@@ -18,7 +18,7 @@ export interface RatingsProps extends BatchInputProps {
   labelOn: string | number;
 }
 
-export type MakeRatingsProps = (x: MakePropsParams) => RatingsProps;
+export type MakeBookmarksProps = (x: MakePropsParams) => BookmarksProps;
 
 export default function useBookmarks() {
   const toggleList =
@@ -57,7 +57,7 @@ export default function useBookmarks() {
     toggleCheck: (entity: any) => !!entity?.maybe_bookmark_token,
   });
 
-  const makeProps: MakeRatingsProps = ({
+  const makeProps: MakeBookmarksProps = ({
     entityToken,
     entityType,
   }: MakePropsParams) => {
