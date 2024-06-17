@@ -44,7 +44,7 @@
     "craco": "^0.0.3",
     "date-fns": "2.22.1",
     "deep-equal": "^2.2.2",
-    "framer-motion": "^6.5.1",
+    "framer-motion": "^11.2.10",
     "howler": "^2.2.0",
     "i18next": "^21.6.11",
     "i18next-browser-languagedetector": "^7.1.0",

@@ -227,7 +227,7 @@ export default function TopNav({
         domain.titlePart === "Storyteller AI" &&
         isOnLandingPage
       ) {
-        if (window.scrollY > 1000) {
+        if (window.scrollY > 500) {
           topBarWrapper.classList.remove("topbar-bg-transparent");
         } else {
           topBarWrapper.classList.add("topbar-bg-transparent");
