@@ -7,8 +7,14 @@ import { Button } from "components/common";
 import { useDomainConfig } from "context/DomainConfigContext";
 import React, { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
-import PrelaunchLanding from "../PrelaunchLanding/PrelaunchLanding";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
+import FeatureTitle from "./FeatureTitle";
+import FeatureCard from "./FeatureCard";
+import {
+  faCube,
+  faFilm,
+  faPaintbrushPencil,
+} from "@fortawesome/pro-solid-svg-icons";
 
 interface PostlaunchLandingProps {
   sessionWrapper: SessionWrapper;
@@ -53,7 +59,6 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
 
     window.addEventListener("resize", handleResize);
 
-    // Cleanup listener on component unmount
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
@@ -121,7 +126,7 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
                 className="position-absolute rounded"
                 style={{
                   height: "44.5%",
-                  top: "24.5%",
+                  top: "24.4%",
                   zIndex: 10,
                 }}
                 autoPlay={true}
@@ -134,9 +139,9 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
                 style={{
                   width: "28.7%",
                   height: "44.5%",
-                  top: "24.5%",
+                  top: "24.4%",
                   zIndex: 11,
-                  backgroundColor: "rgba(0, 0, 0, 0.6)",
+                  backgroundColor: "rgba(0, 0, 0, 0.5)",
                   opacity: opacityOverlay,
                 }}
               />
@@ -153,10 +158,12 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
             </motion.div>
           </div>
         </div>
-        <div className="position-absolute w-100" style={{ bottom: "200px" }}>
+        <div className="position-absolute w-100" style={{ bottom: "150px" }}>
           <div className="d-flex flex-column justify-content-center align-items-center w-100">
             <div>
-              <h2 className="display-4 fw-bold mt-4">Your AI 3D engine</h2>
+              <h2 className="display-4 fw-bold mt-4">
+                Your AI 3D Creation Engine
+              </h2>
               <p className="lead fw-medium fs-5 opacity-75">
                 Turn your creative ideas into stunning visuals, by simply
                 building a 3D scene and generate.
@@ -166,10 +173,82 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
           </div>
         </div>
       </div>
-      {/* Section 2 */}
-      <div style={{ marginTop: "-80px" }}>
+      {/* SCENE PICKING SECTION */}
+      {/* <div className="pt-5 text-center">
+        <h1 className="fw-bold mt-5">Explore our prebuilt scenes</h1>
+        <p className="lead fw-medium opacity-75 mb-4">
+          Try remixing a 3D scene by opening it.
+        </p>
         <PrelaunchLanding sessionWrapper={props.sessionWrapper} />
+      </div> */}
+      <div className="container">
+        <div className="text-center">
+          <h1 className="fw-bold display-4" style={{ marginTop: "100px" }}>
+            How it Works
+          </h1>
+          <p
+            className="lead fw-medium opacity-75 fs-4"
+            style={{ marginBottom: !isSmallScreen ? "-15%" : "-24%" }}
+          >
+            Just a few simple steps to creating your movie
+          </p>
+        </div>
+
+        <div className="d-flex w-100 align-items-start" style={{ gap: "40px" }}>
+          <div className="w-100">
+            <ul
+              className="list-unstyled"
+              style={{ paddingTop: "50vh", paddingBottom: "33vh" }}
+            >
+              {features.map(feature => (
+                <li key={feature.id}>
+                  <FeatureTitle
+                    title={feature.title}
+                    icon={feature.icon}
+                    description={feature.description}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            className="w-100 position-sticky top-0 d-flex align-items-center justify-content-center"
+            style={{ height: "100vh", marginTop: "120px" }}
+          >
+            <div
+              className="ratio ratio-1x1 bg-white rounded"
+              style={{ width: !isSmallScreen ? "500px" : "600px" }}
+            >
+              <FeatureCard />
+            </div>
+          </div>
+        </div>
+        <div style={{ height: "100vh" }}>MORE SCROLL</div>
       </div>
     </div>
   );
 }
+
+const features = [
+  {
+    title: "Build your 3D scene",
+    icon: faCube,
+    description:
+      " Storyteller Studio allows you to create and customize your 3D environment. Add characters, objects, and fine-tune details to craft the perfect scene for your video.",
+    id: "build-scene",
+  },
+  {
+    title: "Select a style",
+    icon: faPaintbrushPencil,
+    description:
+      "Choose from a variety of artistic styles to transform your 3D scene. Whether you prefer a realistic look or a more abstract approach, our AI can apply the style seamlessly.",
+    id: "select-style",
+  },
+  {
+    title: "Generate your movie",
+    icon: faFilm,
+    description:
+      "Let Storyteller Studio's AI process your scene and selected style to produce a stunning video. Sit back and watch as your 3D creation comes to life with the chosen visual effects.",
+    id: "generate-movie",
+  },
+];
