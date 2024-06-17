@@ -9,11 +9,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { SessionWrapper } from "@storyteller/components/src/session/SessionWrapper";
 import FeatureTitle from "./FeatureTitle";
-import FeatureCard from "./FeatureCard";
+import { Animate, BuildScene, GenerateMovie, SelectStyle } from "./FeatureCard";
 import {
   faCube,
   faFilm,
   faPaintbrushPencil,
+  faPersonRunning,
 } from "@fortawesome/pro-solid-svg-icons";
 
 interface PostlaunchLandingProps {
@@ -188,7 +189,7 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
           </h1>
           <p
             className="lead fw-medium opacity-75 fs-4"
-            style={{ marginBottom: !isSmallScreen ? "-15%" : "-24%" }}
+            style={{ marginBottom: !isSmallScreen ? "-15%" : "-22%" }}
           >
             Just a few simple steps to creating your movie
           </p>
@@ -203,6 +204,7 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
               {features.map(feature => (
                 <li key={feature.id}>
                   <FeatureTitle
+                    id={feature.id}
                     title={feature.title}
                     icon={feature.icon}
                     description={feature.description}
@@ -216,10 +218,16 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
             style={{ height: "100vh", marginTop: "120px" }}
           >
             <div
-              className="ratio ratio-1x1 bg-white rounded"
-              style={{ width: !isSmallScreen ? "500px" : "600px" }}
+              className="ratio ratio-1x1"
+              style={{
+                width: !isSmallScreen ? "500px" : "650px",
+                backgroundColor: "#242433",
+                borderRadius: "1rem",
+              }}
             >
-              <FeatureCard />
+              {features.map(feature => (
+                <feature.card id={feature.id} key={feature.id} />
+              ))}
             </div>
           </div>
         </div>
@@ -236,6 +244,15 @@ const features = [
     description:
       " Storyteller Studio allows you to create and customize your 3D environment. Add characters, objects, and fine-tune details to craft the perfect scene for your video.",
     id: "build-scene",
+    card: BuildScene,
+  },
+  {
+    title: "Animate your scene",
+    icon: faPersonRunning,
+    description:
+      "Bring your scene to life by adding animations. Control movements, timings, and transitions to create dynamic visuals that engage your audience.",
+    id: "animate-scene",
+    card: Animate,
   },
   {
     title: "Select a style",
@@ -243,6 +260,7 @@ const features = [
     description:
       "Choose from a variety of artistic styles to transform your 3D scene. Whether you prefer a realistic look or a more abstract approach, our AI can apply the style seamlessly.",
     id: "select-style",
+    card: SelectStyle,
   },
   {
     title: "Generate your movie",
@@ -250,5 +268,6 @@ const features = [
     description:
       "Let Storyteller Studio's AI process your scene and selected style to produce a stunning video. Sit back and watch as your 3D creation comes to life with the chosen visual effects.",
     id: "generate-movie",
+    card: GenerateMovie,
   },
 ];

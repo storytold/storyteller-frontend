@@ -1,21 +1,33 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useInView } from "framer-motion";
 import { IconDefinition } from "@fortawesome/fontawesome-common-types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useFeatureStore } from "./store";
 
 interface FeatureTitleProps {
   title: string;
   description: string;
   icon: IconDefinition;
+  id: string;
 }
 
 export default function FeatureTitle({
   title,
   description,
   icon,
+  id,
 }: FeatureTitleProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-50% 0px -50% 0px" });
+  const setInViewFeature = useFeatureStore(
+    (state: any) => state.setInViewFeature
+  );
+
+  useEffect(() => {
+    if (isInView) {
+      setInViewFeature(id);
+    }
+  }, [isInView, id, setInViewFeature]);
 
   return (
     <div ref={ref} style={{ paddingBottom: "120px" }}>
