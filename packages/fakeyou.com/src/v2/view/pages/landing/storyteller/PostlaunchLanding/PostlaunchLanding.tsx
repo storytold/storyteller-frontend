@@ -185,11 +185,11 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
       <div className="container">
         <div className="text-center">
           <h1 className="fw-bold display-4" style={{ marginTop: "100px" }}>
-            How it Works
+            Simple Filmmaking Magic
           </h1>
           <p
             className="lead fw-medium opacity-75 fs-4"
-            style={{ marginBottom: !isSmallScreen ? "-15%" : "-22%" }}
+            style={{ marginBottom: !isSmallScreen ? "-10%" : "-22%" }}
           >
             Just a few simple steps to creating your movie
           </p>
@@ -220,7 +220,7 @@ export default function PostlaunchLanding(props: PostlaunchLandingProps) {
             <div
               className="ratio ratio-1x1"
               style={{
-                width: !isSmallScreen ? "500px" : "650px",
+                width: !isSmallScreen ? "600px" : "650px",
                 backgroundColor: "#242433",
                 borderRadius: "1rem",
               }}

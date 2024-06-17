@@ -22,26 +22,33 @@ export default function FeatureTitle({
   const setInViewFeature = useFeatureStore(
     (state: any) => state.setInViewFeature
   );
+  const inViewFeature = useFeatureStore((state: any) => state.inViewFeature);
 
   useEffect(() => {
     if (isInView) {
       setInViewFeature(id);
     }
-  }, [isInView, id, setInViewFeature]);
+    if (!isInView && inViewFeature === id) {
+      setInViewFeature(null);
+    }
+  }, [isInView, id, setInViewFeature, inViewFeature]);
 
   return (
-    <div ref={ref} style={{ paddingBottom: "120px" }}>
+    <div ref={ref} style={{ paddingBottom: "120px", position: "relative" }}>
       <div
         style={{
           padding: "2.5rem",
           transition: "all 0.25s",
           opacity: !isInView ? 0.2 : 1,
           transform: !isInView ? "scale(0.90)" : "scale(1)",
+          transformOrigin: "right center",
           backgroundColor: "#242433",
           border: !isInView
             ? "2px solid rgba(255, 255, 255, 0.04)"
             : "2px solid #e66462",
           borderRadius: "1rem",
+          position: "relative",
+          zIndex: 2,
         }}
       >
         <h2 className="fs-2 fw-bold mb-4">
@@ -52,6 +59,18 @@ export default function FeatureTitle({
           {description}
         </p>
       </div>
+      {/* <div
+        style={{
+          width: "10px",
+          height: "140px",
+          position: "absolute",
+          left: "50%",
+          bottom: "-10px",
+          backgroundColor: "rgba(255, 255, 255, 0.05)",
+          zIndex: 1,
+          display: isLastChild ? "none" : "block", // Conditionally show/hide based on being the last child
+        }}
+      /> */}
     </div>
   );
 }
