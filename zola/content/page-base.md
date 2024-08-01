@@ -1,5 +1,5 @@
 +++
-title = "Placeholder Text 3"
+title = "Page at Base"
 date = "2023-10-20"
 description = "Lorem Ipsum Dolor Si Amet"
 [taxonomies]

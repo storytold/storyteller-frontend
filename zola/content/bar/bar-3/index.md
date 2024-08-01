@@ -1,5 +1,5 @@
 +++
-title = "Blog Post 1"
+title = "Bar Post 3"
 date = "2023-10-20"
 +++
 
