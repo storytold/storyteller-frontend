@@ -1,6 +1,6 @@
 # ZOLA BLOG README
 
-Zola is a SSG (static site generator) written in Rust, however, you do not need to know any Rust programming to do the development work on this. It is more important to understand the Tera Templates and its particualr syntax for templating and markdown editing.
+Zola is a SSG (static site generator) written in Rust, however, you do not need to know any Rust programming to do the development work on this. It is more important to understand the [Tera Templates](https://keats.github.io/tera/) and its particualr syntax for templating and markdown editing.
 
 So, to start:-
 
@@ -79,7 +79,12 @@ This serves the static files on `http://localhost:9000`, you can change the port
     ├── page.html         # The default template for any blog post page
     ├── section.html      # The default template for any section page
     │
-    │                     # Important for our template
+    │                          # Templates pages of less priority
+    ├── 404.html               # The default template for 404 page
+    ├── taxonomy_list.html     # The default template for tags page, iow, show all tags
+    ├── taxonomy_single.html   # The default template for a tag's page, iow, show all post with a certain tag
+    │
+    │                     # Other that is Important for our template
     ├── base.html         # Base template that's shared among all templates
     ├── partials/         # HTML partials that are reused in different templates
     └── shortcodes/       # HTML partials that are used in MD files to go beyond basic MD rendering, 
