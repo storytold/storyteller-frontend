@@ -1,6 +1,7 @@
 +++
 title = "Bar Post 3"
 date = "2023-10-20"
+author= "wil"
 +++
 
 ## Heading 2

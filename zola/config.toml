@@ -18,7 +18,12 @@ build_search_index = true
 #       {name = "authors"}, # Basic definition: no feed or pagination
 #     ]
 #
-taxonomies = [{ name = "tags", rss = true, paginate_by = 5 }]
+taxonomies = [
+  { name="authors" }, # Basic definition: no feed or pagination
+  { name="featured", feed = true},
+  { name="categories", paginate_by = 5},
+  { name = "tags", rss = true, paginate_by = 5 },
+]
 
 [markdown]
 # Whether to do syntax highlighting
