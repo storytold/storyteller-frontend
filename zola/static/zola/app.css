@@ -13,6 +13,7 @@
     --bg-dark: transparent;
     --header: transparent;
     --header-dark: transparent;
+    font-family: "Source Sans 3", system-ui, sans-serif;
   }
 
   body {
@@ -30,6 +31,7 @@
     /* Auto direction for text */
     unicode-bidi: plaintext;
   }
+
 }
 
 @layer utilities {

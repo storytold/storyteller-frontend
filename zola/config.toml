@@ -1,6 +1,8 @@
 # The URL the site will be built for
 base_url = "/"
 
+title = "Storyteller.ai"
+
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
 
@@ -18,10 +20,11 @@ build_search_index = true
 #       {name = "authors"}, # Basic definition: no feed or pagination
 #     ]
 #
+
 taxonomies = [
-  { name="authors" }, # Basic definition: no feed or pagination
-  { name="featured", feed = true},
-  { name="categories", paginate_by = 5},
+  { name= "authors" }, # Basic definition: no feed or pagination
+  { name= "featured", feed = true, paginate_by = 5},
+  { name= "categories", paginate_by = 5},
   { name = "tags", rss = true, paginate_by = 5 },
 ]
 
@@ -32,5 +35,4 @@ highlight_code = true
 
 [extra]
 # Put all your custom variables here
-
 social_image = "icons/github.svg"

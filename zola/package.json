@@ -1,0 +1,22 @@
+{
+  "name": "zola-kita",
+  "version": "0.1.0",
+  "description": "Kita is a clean, elegant and simple blog theme for Zola.",
+  "homepage": "https://github.com/st1020/kita",
+  "license": "MIT",
+  "author": "st1020 <me@st1020.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/st1020/kita.git"
+  },
+  "scripts": {
+    "dev": "tailwindcss -c ./tailwind.config.js -i ./static/zola/app.css -o ./static/zola/main.css --watch",
+    "build": "tailwindcss -c ./tailwind.config.js -i ./static/zola/app.css -o ./static/zola/main.css"
+  },
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.13",
+    "prettier": "^3.3.3",
+    "prettier-plugin-tailwindcss": "^0.6.5",
+    "tailwindcss": "^3.4.7"
+  }
+}

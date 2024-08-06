@@ -61,14 +61,9 @@
 
   <!-- CSS & JS -->
   <link rel="preload stylesheet" as="style" href="{{ get_url(path=`zola/main.css`) }}" />
-  <style>
-    :root {
-      --bg: {{ config.extra.style.bg_color | default(value="#f4f4f5") }};
-      --bg-dark: {{ config.extra.style.bg_dark_color | default(value="#18181b") }};
-      --header: {{ config.extra.style.header_color | default(value="#e4e4e7") }};
-      --header-dark: {{ config.extra.style.header_dark_color | default(value="#27272a") }};
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
   {% if section.path is defined and section.path == "/" %}
   <!-- Avatar -->

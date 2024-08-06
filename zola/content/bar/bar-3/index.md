@@ -1,7 +1,11 @@
 +++
 title = "Bar Post 3"
 date = "2023-10-20"
-author= "wil"
+
+[taxonomies]
+authors= ["wil"]
+tags = ["featured"]
+categories=["tutorial"]
 +++
 
 ## Heading 2
