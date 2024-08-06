@@ -23,8 +23,12 @@ $ winget install getzola.zola
 For Other systems, please refer to Zola's [Installation Guide](https://www.getzola.org/documentation/getting-started/installation/).
 
 ### Running the Development
-
-At the root of this project, simply run.
+This project consist of Tailwind CSS, which is a module on npm, so firstly, install and build Tailwind
+```sh
+$ yarn        # this installs the module according to the package.json
+$ yarn dev    # this build and serve the css files with live reload
+```
+Then, at the root of this project, simply run.
 ```sh
 $ zola serve
 ```
@@ -33,9 +37,10 @@ This builds and serves the blog at `http://localhost:1111`, it also provide **li
 ### Building the Deployment
 At the root of this project, simply run.
 ```sh
-$ zola build
+$ yarn build    # this builds the css files
+$ zola build    # this builds the entire package
 ```
-This compiles all everthing into the `public` folder, and this `public` folder is ready for a static site deployment.
+At the end, this compiles everthing into the `public` folder, and this `public` folder is ready for a static site deployment.
 
 #### Dry Running the Deployment
 You may want to do a dry run on the deployment build, one of the easiest ways is to use python's simple http serve
@@ -46,6 +51,8 @@ $ python -m SimpleHTTPServer 9000
 $ python3 -m http.server 9000
 ```
 This serves the static files on `http://localhost:9000`, you can change the port number it something else is already running on `9000`.
+
+The above commands are the same in `serve_publc.sh`, for your convenience, you can simply run this file instead.
 
 ## DEVELOPMENT
 
