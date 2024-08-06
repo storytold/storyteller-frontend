@@ -97,3 +97,8 @@ The above commands are the same in `serve_publc.sh`, for your convenience, you c
     └── shortcodes/       # HTML partials that are used in MD files to go beyond basic MD rendering, 
                           # such as youtubes embeds, etc,
 ```
+
+## POST Writing, iow, MD Specifications
+
+WIP m(_ _)m Let me cook please.
+
