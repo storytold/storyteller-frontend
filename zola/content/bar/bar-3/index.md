@@ -3,9 +3,12 @@ title = "Bar Post 3"
 date = "2023-10-20"
 
 [taxonomies]
-authors= ["wil"]
+authors = ["wil"]
 tags = ["featured"]
-categories=["tutorial"]
+categories = ["tutorial"]
+
+[extra]
+cover_image = "/bar/bar-3/2-D_Phase_5_.jpg"
 +++
 
 ## Heading 2

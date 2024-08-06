@@ -1,6 +1,6 @@
 +++
 sort_by = "date"
-paginate_by = 1
+paginate_by = 10
 title = "Page of Bars"
 description = "Lorem Ipsum Dolor Si Amet"
 
