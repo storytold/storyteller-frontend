@@ -5,7 +5,7 @@ title = "Page of Bars"
 description = "Lorem Ipsum Dolor Si Amet"
 
 # Defaults
-# template= "sections.html" 
+template= "blog_template/section.html" 
 +++
 
 # Bars Page

@@ -1,14 +1,15 @@
 +++
 title = "Bar Post 3"
 date = "2023-10-20"
+template= "blog_template/page.html" 
+authors = ["wil"]
 
 [taxonomies]
-authors = ["wil"]
 tags = ["featured"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/bar/bar-3/2-D_Phase_5_.jpg"
+cover_image = "/bar/bar-3/2D_many_phases.png"
 +++
 
 ## Heading 2
@@ -26,7 +27,8 @@ ultrices nulla eget justo malesuada viverra.
 
 Quis ligula sem pellentesque ornare eleifend per curabitur quam. Est potenti augue facilisis mi diam. Cras dignissim turpis erat dictum fermentum aptent. Non proin pharetra semper turpis a ipsum mi euismod. Venenatis potenti eleifend auctor dictum neque felis. Quis purus dui lacus fringilla potenti. Ex tempus etiam mus nulla, sociosqu netus lacus ac. Nulla suspendisse fusce dolor nibh faucibus magnis. Sem habitant sed lorem per dictum.
 
-![2-D_Phase_5](./2-D_Phase_5_.jpg)
+![2-D_Phase_5](./2-D_Phase_5.jpg)
 
-
+#### Heading 4
+<Youtube videoId="amPMMEAmf0Q" />
 end of doc
