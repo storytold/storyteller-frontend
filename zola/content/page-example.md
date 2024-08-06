@@ -1,5 +1,5 @@
 +++
-title = "MD Writing Example"
+title = "Page Example"
 date = "2023-10-20"
 description = "Lorem Ipsum Dolor Si Amet"
 
