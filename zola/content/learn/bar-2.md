@@ -1,7 +1,7 @@
 +++
-title = "Placeholder Text 1"
+title = "Placeholder Text 2"
 date = "2023-10-20"
-description = "Lorem Ipsum Dolor Si Amet"
+template= "blog_template/page.html" 
 [taxonomies]
 tags = ["markdown", "text"]
 +++
