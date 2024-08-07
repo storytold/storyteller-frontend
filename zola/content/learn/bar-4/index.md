@@ -1,15 +1,15 @@
 +++
-title = "Bar Post 3"
-date = "2023-10-20"
+title = "Gorillaz"
+date = "2024-08-07"
 template= "blog_template/page.html" 
-authors = ["wil"]
+authors = ["Bombay"]
 
 [taxonomies]
 tags = ["featured"]
 categories = ["tutorial"]
 
 [extra]
-cover_image = "/bar/bar-3/2D_many_phases.png"
+cover_image = "/learn/bar-4/2D_many_phases.png"
 +++
 
 ## Heading 2
@@ -30,8 +30,8 @@ Quis ligula sem pellentesque ornare eleifend per curabitur quam. Est potenti aug
 ![2-D_Phase_5](./2-D_Phase_5.jpg)
 
 #### Heading 4
+
 {{ youtube(id="amPMMEAmf0Q") }}
 youtube video
-  
-  
+
 end of doc
