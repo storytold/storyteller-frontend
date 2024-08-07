@@ -1147,20 +1147,20 @@ body {
   top: 0px;
 }
 
-.z-40 {
-  z-index: 40;
-}
-
-.z-50 {
-  z-index: 50;
-}
-
 .z-0 {
   z-index: 0;
 }
 
 .z-10 {
   z-index: 10;
+}
+
+.z-40 {
+  z-index: 40;
+}
+
+.z-50 {
+  z-index: 50;
 }
 
 .col-span-full {
@@ -1217,6 +1217,10 @@ body {
 
 .mb-1\.5 {
   margin-bottom: 0.375rem;
+}
+
+.mb-10 {
+  margin-bottom: 2.5rem;
 }
 
 .mb-12 {
@@ -1283,28 +1287,16 @@ body {
   margin-top: 4rem;
 }
 
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
 .mt-3 {
   margin-top: 0.75rem;
 }
 
 .mt-8 {
   margin-top: 2rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
-
-.mt-2 {
-  margin-top: 0.5rem;
-}
-
-.mb-5 {
-  margin-bottom: 1.25rem;
-}
-
-.mb-10 {
-  margin-bottom: 2.5rem;
 }
 
 .block {
@@ -1698,11 +1690,6 @@ body {
   text-align: center;
 }
 
-.text-2xl {
-  font-size: 1.5rem;
-  line-height: 2rem;
-}
-
 .text-3xl {
   font-size: 1.875rem;
   line-height: 2.25rem;
@@ -1730,6 +1717,10 @@ body {
   font-size: 17px;
 }
 
+.text-\[18px\] {
+  font-size: 18px;
+}
+
 .text-\[20px\] {
   font-size: 20px;
 }
@@ -1752,15 +1743,6 @@ body {
 .text-xs {
   font-size: 0.75rem;
   line-height: 1rem;
-}
-
-.text-base {
-  font-size: 1rem;
-  line-height: 1.5rem;
-}
-
-.text-\[18px\] {
-  font-size: 18px;
 }
 
 .font-bold {
@@ -1817,11 +1799,6 @@ body {
 
 .text-white\/80 {
   color: rgb(255 255 255 / 0.8);
-}
-
-.text-panel {
-  --tw-text-opacity: 1;
-  color: rgb(36 36 51 / var(--tw-text-opacity));
 }
 
 .\!no-underline {
@@ -2124,19 +2101,14 @@ a:hover {
   background-color: rgb(255 255 255 / 0.2);
 }
 
-.hover\:text-link:hover {
-  --tw-text-opacity: 1;
-  color: rgb(78 78 184 / var(--tw-text-opacity));
-}
-
-.hover\:\!text-panel:hover {
-  --tw-text-opacity: 1 !important;
-  color: rgb(36 36 51 / var(--tw-text-opacity)) !important;
-}
-
 .hover\:\!text-link:hover {
   --tw-text-opacity: 1 !important;
   color: rgb(78 78 184 / var(--tw-text-opacity)) !important;
+}
+
+.hover\:text-link:hover {
+  --tw-text-opacity: 1;
+  color: rgb(78 78 184 / var(--tw-text-opacity));
 }
 
 .hover\:\!underline:hover {
@@ -2250,14 +2222,13 @@ a:hover {
     padding-top: 30px;
   }
 
-  .md\:text-3xl {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
-  }
-
   .md\:text-5xl {
     font-size: 3rem;
     line-height: 1;
+  }
+
+  .md\:text-\[15px\] {
+    font-size: 15px;
   }
 
   .md\:text-\[18px\] {
@@ -2268,22 +2239,8 @@ a:hover {
     font-size: 20px;
   }
 
-  .md\:text-base {
-    font-size: 1rem;
-    line-height: 1.5rem;
-  }
-
-  .md\:text-2xl {
-    font-size: 1.5rem;
-    line-height: 2rem;
-  }
-
   .md\:text-\[28px\] {
     font-size: 28px;
-  }
-
-  .md\:text-\[\] {
-    color: ;
   }
 }
 

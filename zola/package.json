@@ -10,8 +10,10 @@
     "url": "https://github.com/st1020/kita.git"
   },
   "scripts": {
-    "dev": "tailwindcss -c ./tailwind.config.js -i ./static/zola/app.css -o ./static/zola/main.css --watch",
-    "build": "tailwindcss -c ./tailwind.config.js -i ./static/zola/app.css -o ./static/zola/main.css"
+    "build": "./scripts/build.sh",
+    "clean": "./scripts/clean.sh",
+    "dev": "./scripts/develop.sh",
+    "serve": "./scripts/serve_deploy.sh"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.13",
