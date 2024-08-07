@@ -6,4 +6,4 @@ npx tailwindcss -c ./tailwind.config.js -i ./static/zola/app.css -o ./static/zol
 echo "Building site via Zola SSG"
 zola --config config.toml build --output-dir deploy
 
-echo "Done, please check the deplly folder".
+echo "Done, please check the deploy folder".
