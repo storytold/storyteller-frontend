@@ -20,17 +20,17 @@
         class="col-span-full h-52 bg-panel/20 sm:h-96 lg:col-span-3 overflow-hidden"
       >
         {% if section.extra.featured_post.cover_image %}
-        <img
-          alt="Featured image"
-          src="{{ section.extra.featured_post.cover_image }}"
-          class="h-full w-full object-cover transition-all duration-[400ms] group-hover:scale-110"
-        />
+          <img
+            alt="Featured image"
+            src="{{ section.extra.featured_post.cover_image }}"
+            class="h-full w-full m-0 object-cover object-center transition-all duration-[400ms] group-hover:scale-110"
+          />
         {% else %}
-        <div
-          class="flex h-full w-full items-center justify-center object-cover transition-all duration-[400ms] group-hover:scale-110"
-        >
-          Featured Post Image Here
-        </div>
+          <div
+            class="flex h-full w-full items-center justify-center object-cover transition-all duration-[400ms] group-hover:scale-110"
+          >
+            Featured Post Image Here
+          </div>
         {% endif %}
       </div>
       <div
