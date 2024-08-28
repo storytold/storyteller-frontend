@@ -130,8 +130,8 @@ export default function AITools() {
       },
       {
         to: "/",
-        title: "Camera Acting",
-        text: "Act as your character",
+        title: "Webcam Acting",
+        text: "Act as your character through your camera",
         videoSrc: "/videos/ai-tools/ca_video.mp4",
         videoPosterSrc: "/images/ai-tools/ca_video_poster.jpg",
         imgAlt: "Video Compositor",
