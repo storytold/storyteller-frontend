@@ -23,7 +23,7 @@ import GoogleSSO from "components/common/GoogleSSO";
 import { useModal } from "hooks";
 import SetUsernameModal from "../signup/SetUsernameModal";
 
-function LoginPage() {
+export default function LoginPage() {
   let history = useHistory();
   const { open } = useModal();
   const domain = GetWebsite();
@@ -348,5 +348,3 @@ function LoginPage() {
     </div>
   );
 }
-
-export { LoginPage };

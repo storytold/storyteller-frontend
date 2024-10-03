@@ -35,7 +35,7 @@ enum FieldTriState {
   TRUE,
 }
 
-function SignupPage() {
+export default function SignupPage() {
   let history = useHistory();
   const domain = GetWebsite();
   const { open } = useModal();
@@ -675,5 +675,3 @@ function SignupPage() {
     </div>
   );
 }
-
-export { SignupPage };
