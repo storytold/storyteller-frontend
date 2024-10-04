@@ -118,6 +118,7 @@ export default function SignupPage() {
   };
 
   // This function ***MUST*** be attached to global state for the Google library to work.
+  // @ts-ignore
   globalThis.handleGoogleCredentialResponse = async (args: any) => {
     // console.log(">>>> Google Sign In Response", args);
 
