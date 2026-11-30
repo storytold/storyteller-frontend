@@ -1,121 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap");
+
+// Mirrors getartcraft.com: dotted #101014 canvas, blue/purple glow, Outfit headings.
+$artcraft-blue: #2d81ff;
+$artcraft-blue-hover: #438af6;
+
 .artcraft-landing {
   position: relative;
-  width: 100%;
+  isolation: isolate;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
-  background: #101015;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  // Clear the fixed (transparent) top nav.
-  padding: 130px 24px 90px;
-}
-
-.artcraft-hero {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  max-width: 820px;
-  width: 100%;
-  gap: 18px;
-}
-
-.artcraft-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #2dd4bf;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(20, 184, 166, 0.12);
-  border: 1px solid rgba(20, 184, 166, 0.3);
-}
-
-.artcraft-title {
-  font-size: 4rem;
-  font-weight: 800;
-  line-height: 1.05;
-  color: #ffffff;
-  margin: 4px 0 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.artcraft-subtitle {
-  font-size: 1.1rem;
-  color: #cbd5e1;
-  line-height: 1.55;
-  max-width: 600px;
-  margin: 6px 0 0;
-
-  strong {
-    color: #ffffff;
-  }
-}
-
-.artcraft-cta-row {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 10px;
-}
+  padding: 96px 24px;
+  color: #fff;
+  background-color: #101014;
+  background-image: radial-gradient(#ffffff20 1px, transparent 0);
+  background-size: 33px 33px;
+  background-position: center;
 
-.artcraft-video-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 720px;
-  aspect-ratio: 16 / 9;
-  margin-top: 22px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-}
+  // Nested for specificity over the global `.fakeyou-refresh a/p` styles.
+  .artcraft-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(800px, 140vw);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: linear-gradient(
+      to right,
+      rgba(59, 130, 246, 0.2),
+      rgba(168, 85, 247, 0.2)
+    );
+    filter: blur(64px);
+    animation: artcraft-pulse 6s ease-in-out infinite;
+  }
 
-.artcraft-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+  .artcraft-logo {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
 
-/* Tablet */
-@media (max-width: 768px) {
-  .artcraft-landing {
-    padding: 110px 18px 64px;
+    img {
+      display: block;
+      height: 26px;
+      width: auto;
+    }
+  }
+
+  .artcraft-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+  }
+
+  .artcraft-pill {
+    margin-bottom: 28px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    color: #d1d5db;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
   .artcraft-title {
-    font-size: 2.8rem;
+    margin: 0 0 24px;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: clamp(2.75rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .artcraft-underline {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.12em;
+      z-index: -1;
+      height: 0.14em;
+      background: rgba($artcraft-blue, 0.6);
+    }
   }
 
   .artcraft-subtitle {
-    font-size: 1.02rem;
+    max-width: 600px;
+    margin: 0 0 40px;
+    color: #d1d5db;
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .artcraft-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 12px;
+    background: $artcraft-blue;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba($artcraft-blue, 0.35);
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+
+    svg {
+      transition: transform 0.2s;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $artcraft-blue-hover;
+      color: #fff;
+      transform: translateY(-1px);
+
+      svg {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  .artcraft-legacy-link {
+    margin-top: 28px;
+    color: #9ca3af;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+    }
   }
 }
 
-/* Phone */
-@media (max-width: 480px) {
-  .artcraft-title {
-    font-size: 2.2rem;
+@keyframes artcraft-pulse {
+  50% {
+    opacity: 0.6;
   }
+}
 
-  .artcraft-cta-row {
-    flex-direction: column;
-    width: 100%;
-
-    .button {
-      width: 100%;
-      justify-content: center;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .artcraft-landing .artcraft-glow {
+    animation: none;
   }
 }

@@ -3,6 +3,7 @@ import { Switch, Route, useLocation } from "react-router-dom";
 import ProfileSidePanel from "components/layout/ProfileSidePanel/ProfileSidePanel";
 import TopNav from "components/layout/TopNav/TopNav";
 import ScrollToTop from "./_common/ScrollToTop";
+import { usePageLocation } from "hooks";
 import { Spinner } from "components/common";
 import LandingPage from "./pages/landing/LandingPage";
 import LegacyLandingPage from "./pages/landing/LegacyLandingPage";
@@ -614,12 +615,18 @@ const routes = [
 
 export default function PageContainer() {
   const location = useLocation();
+  const { isOnArtcraftLanding } = usePageLocation();
 
   // The Storyteller landing pages (new ArtCraft "/" and the old "/legacy") are
   // their own landing experiences, so hide the ArtCraft/Seedance promo banner there.
   const isStorytellerLanding =
     isStorytellerDomain &&
     (location.pathname === "/" || location.pathname === "/legacy");
+
+  // The ArtCraft pointer page is standalone: render it without any site chrome.
+  if (isOnArtcraftLanding) {
+    return <Switch>{routes}</Switch>;
+  }
 
   return (
     <>

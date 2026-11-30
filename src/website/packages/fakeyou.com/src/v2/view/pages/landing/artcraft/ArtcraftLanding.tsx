@@ -1,57 +1,49 @@
 import React from "react";
-import { Button } from "components/common";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faSparkles } from "@fortawesome/pro-solid-svg-icons";
+import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
 import "./ArtcraftLanding.scss";
 
 // Primary destination — the team has moved to ArtCraft.
 const ARTCRAFT_URL =
   "https://getartcraft.com/?utm_source=storyteller.ai&utm_campaign=landing_hero";
 
+// Static pointer page: no embeds or API calls, so nothing here can break.
 export default function ArtcraftLanding() {
   return (
-    <section className="artcraft-landing">
-      <div className="artcraft-hero">
-        <div className="artcraft-eyebrow">
-          <FontAwesomeIcon icon={faSparkles} />
-          <span>Storyteller AI</span>
-        </div>
+    <main className="artcraft-landing">
+      <div className="artcraft-glow" aria-hidden="true" />
 
-        <h1 className="artcraft-title">We're Now ArtCraft</h1>
+      <a href={ARTCRAFT_URL} className="artcraft-logo">
+        <img
+          src="/images/artcraft/artcraft-logo.png"
+          alt="ArtCraft"
+          width={148}
+          height={26}
+        />
+      </a>
+
+      <div className="artcraft-hero">
+        <span className="artcraft-pill">Storyteller.ai has moved</span>
+
+        <h1 className="artcraft-title">
+          We're now <span className="artcraft-underline">ArtCraft</span>.
+        </h1>
 
         <p className="artcraft-subtitle">
-          ArtCraft is an open source desktop and web app for AI video and image
-          generation with 3D scene building to get the exact shot you want.
+          An open desktop and web app for AI video and images, with 3D scene
+          building to get the exact shot you want.
         </p>
 
-        <div className="artcraft-cta-row">
-          <Button
-            label="Go to ArtCraft"
-            href={ARTCRAFT_URL}
-            target="_blank"
-            icon={faArrowRight}
-            iconFlip={true}
-            fontLarge={true}
-          />
-          <Button
-            label="View the legacy site"
-            to="/legacy"
-            variant="secondary"
-            fontLarge={true}
-          />
-        </div>
+        <a href={ARTCRAFT_URL} className="artcraft-cta">
+          Go to ArtCraft
+          <FontAwesomeIcon icon={faArrowRight} />
+        </a>
 
-        <div className="artcraft-video-wrapper">
-          <iframe
-            className="artcraft-video"
-            src="https://player.vimeo.com/video/1170882965?autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-            title="ArtCraft preview"
-            style={{ border: 0 }}
-          />
-        </div>
+        <Link to="/legacy" className="artcraft-legacy-link">
+          View the legacy site
+        </Link>
       </div>
-    </section>
+    </main>
   );
 }

@@ -12,6 +12,8 @@ export default function usePageLocation() {
   const isStorytellerDomain = GetWebsite().website === Website.StorytellerAi;
 
   return {
+    // Storyteller "/" is a standalone ArtCraft pointer page (no site chrome).
+    isOnArtcraftLanding: isStorytellerDomain && pathname === "/",
     isOnLandingPage:
       pathname === "/" || (isStorytellerDomain && pathname === "/legacy"),
     isOnLoginPage: pathname.includes("/login"),

@@ -12,7 +12,7 @@ import {
   faRedditAlien,
 } from "@fortawesome/free-brands-svg-icons";
 import { ThirdPartyLinks } from "@storyteller/components/src/constants/ThirdPartyLinks";
-import { useLocalize } from "hooks";
+import { useLocalize, usePageLocation } from "hooks";
 import { Container } from "components/common";
 import { GetDiscordLink } from "@storyteller/components/src/env/GetDiscordLink";
 import { AppStateContext } from "components/providers/AppStateProvider";
@@ -134,6 +134,7 @@ function FooterNav() {
     },
   ];
 
+  const { isOnArtcraftLanding } = usePageLocation();
   const isOnCreatorOnboardingPage = location.pathname.includes(
     "/creator-onboarding"
   );
@@ -143,6 +144,7 @@ function FooterNav() {
     location.pathname.includes("/beta") && location.pathname.includes("/form");
 
   if (
+    isOnArtcraftLanding ||
     isOnCreatorOnboardingPage ||
     isOnLoginPage ||
     isOnSignUpPage ||

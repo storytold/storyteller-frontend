@@ -35,7 +35,7 @@ export default function LandingPage({ legacy = false }: LandingPageProps) {
       ? "FakeYou Celebrity Voice Generator | FakeYou"
       : legacy
         ? "AI Creation Engine | Storyteller.ai"
-        : "We're Now ArtCraft";
+        : "Storyteller.ai is now ArtCraft";
 
   useDocumentTitle(webpageTitle);
 
