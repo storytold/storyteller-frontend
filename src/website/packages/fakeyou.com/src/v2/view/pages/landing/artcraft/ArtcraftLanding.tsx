@@ -1,48 +1,120 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/pro-solid-svg-icons";
+import { faArrowRight, faGrid2 } from "@fortawesome/pro-solid-svg-icons";
 import "./ArtcraftLanding.scss";
 
-// Primary destination — the team has moved to ArtCraft.
-const ARTCRAFT_URL =
-  "https://getartcraft.com/?utm_source=storyteller.ai&utm_campaign=landing_hero";
+const ARTCRAFT_URL = "https://getartcraft.com";
+const UTM = "?utm_source=storyteller.ai&utm_campaign=landing_hero";
+
+// The Crafting Apps lineup, in getartcraft.com/apps order. Slugs (and the
+// icon files in public/images/artcraft/apps) derive from the names.
+const CRAFTING_APPS = [
+  "PhotoCraft",
+  "VectorCraft",
+  "FilmCraft",
+  "LightCraft",
+  "PdfCraft",
+  "EffectCraft",
+  "AniCraft",
+  "DesignCraft",
+  "FigCraft",
+  "TextureCraft",
+  "MaterialCraft",
+  "SoundCraft",
+  "WordCraft",
+  "DeckCraft",
+  "CADCraft",
+  "GridCraft",
+  "Craft Anything",
+].map((name) => ({ name, slug: name.toLowerCase().replace(" ", "-") }));
 
 // Static pointer page: no embeds or API calls, so nothing here can break.
 export default function ArtcraftLanding() {
   return (
     <main className="artcraft-landing">
-      <div className="artcraft-glow" aria-hidden="true" />
-
-      <a href={ARTCRAFT_URL} className="artcraft-logo">
-        <img
-          src="/images/artcraft/artcraft-logo.png"
-          alt="ArtCraft"
-          width={148}
-          height={26}
-        />
-      </a>
-
-      <div className="artcraft-hero">
-        <span className="artcraft-pill">Storyteller.ai has moved</span>
-
-        <h1 className="artcraft-title">
-          We're now <span className="artcraft-underline">ArtCraft</span>.
-        </h1>
-
-        <p className="artcraft-subtitle">
-          An open desktop and web app for AI video and images, with 3D scene
-          building to get the exact shot you want.
-        </p>
-
-        <a href={ARTCRAFT_URL} className="artcraft-cta">
-          Go to ArtCraft
-          <FontAwesomeIcon icon={faArrowRight} />
+      <header className="ac-bar">
+        <a href={ARTCRAFT_URL + UTM} className="ac-bar-mark" aria-label="ArtCraft">
+          <img src="/images/artcraft/artcraft-icon.svg" alt="" />
         </a>
+        <span className="ac-hud ac-bar-label">Storyteller.ai → ArtCraft</span>
+        <a href={ARTCRAFT_URL + UTM} className="ac-hud ac-bar-cta">
+          Visit ArtCraft
+        </a>
+      </header>
 
-        <Link to="/legacy" className="artcraft-legacy-link">
-          View the legacy site
-        </Link>
+      <div className="ac-rail">
+        <div className="ac-eyebrow">
+          <span className="ac-tick ac-tick--left" aria-hidden="true" />
+          <span className="ac-tick ac-tick--right" aria-hidden="true" />
+          <span className="ac-hud">
+            01 <span className="ac-faint">/</span> Storyteller.ai has moved
+          </span>
+          <span className="ac-hud ac-faint ac-eyebrow-note">
+            Seventeen apps · Open source · Pure Rust
+          </span>
+        </div>
+
+        <section className="ac-hero">
+          <div className="ac-copy">
+            <h1 className="ac-title">
+              Storyteller is now <span className="ac-accent">ArtCraft</span>.
+            </h1>
+            <p className="ac-lede">
+              We build the Crafting Apps: seventeen native, open-source apps for
+              image editing, vector, video, photography, motion graphics,
+              layout, audio, documents and more. Built in Rust, free to use.
+            </p>
+
+            <div className="ac-actions">
+              <a
+                href={`${ARTCRAFT_URL}/apps${UTM}`}
+                className="ac-btn ac-btn--primary"
+              >
+                <FontAwesomeIcon icon={faGrid2} />
+                Explore Crafting Apps
+              </a>
+              <a href={ARTCRAFT_URL + UTM} className="ac-btn">
+                Go to ArtCraft
+                <FontAwesomeIcon icon={faArrowRight} />
+              </a>
+            </div>
+
+            <p className="ac-note">
+              Looking for AI images and video?{" "}
+              <a href={`${ARTCRAFT_URL}/studio${UTM}`}>See ArtCraft Studio</a>.
+            </p>
+
+            <Link to="/legacy" className="ac-legacy">
+              View the legacy Storyteller site
+            </Link>
+          </div>
+
+          <nav className="ac-apps" aria-label="Crafting Apps">
+            {CRAFTING_APPS.map(({ name, slug }, i) => (
+              <a
+                key={slug}
+                href={`${ARTCRAFT_URL}/apps/${slug}${UTM}`}
+                className="ac-app"
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <img
+                  src={`/images/artcraft/apps/${slug}.webp`}
+                  alt=""
+                  width={80}
+                  height={80}
+                />
+                <span>{name}</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+
+        <footer className="ac-strip ac-hud ac-faint">
+          <span>Open source on GitHub</span>
+          <span>macOS · Windows · Linux</span>
+          <span>No subscription required</span>
+        </footer>
       </div>
     </main>
   );
